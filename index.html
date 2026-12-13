@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEANORA</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="./Gemini_Generated_Image.png" type="image/x-icon">
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MORFORK</h2>
+                <small>COFFEE HOUSE</small>
+            </div>
+            <nav class="menu">
+                <button class="nav" data-page="dashboard" data-i18n="dashboard">Dashboard</button>
+                <button class="nav active" data-page="pos" data-i18n="pos">POS</button>
+                <button class="nav" data-page="products" data-i18n="products">Products</button>
+                <button class="nav" data-page="orders" data-i18n="orders">Orders</button>
+                <button class="nav" data-page="inventory" data-i18n="inventory">Inventory</button>
+                <button class="nav" data-page="queue" data-i18n="queue">Order Queue</button>
+                <button class="nav" data-page="reports" data-i18n="reports">Reports</button>
+            </nav>
+            <div class="profile">
+                <img src="../DSC02504 copy copy.jpg" alt="Profile" onerror="this.remove()">
+                <div>
+                    <strong>PICHSOTHEARITH</strong>
+                    <small data-i18n="manager">Manager</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">POS</h1>
+                    <p data-i18n="welcome">Welcome back!</p>
+                </div>
+                <select id="language" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="km">ខ្មែរ</option>
+                    <option value="zh">中文</option>
+                </select>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="page hidden" id="dashboard">
+                <div class="stats">
+                    <div class="box">
+                        <p data-i18n="todaySales">Today's Sales</p>
+                        <h2 id="sales"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="todayOrders">Today's Orders</p>
+                        <h2 id="orderCount"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="totalProducts">Total Products</p>
+                        <h2 id="productCount"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="lowStock">Low Stock</p>
+                        <h2 id="lowStock"></h2>
+                    </div>
+                </div>
+                <div class="box">
+                    <h3 data-i18n="recentOrders">Recent Orders</h3>
+                    <div id="recentOrders"></div>
+                </div>
+            </section>
+
+            <!-- POS -->
+            <section class="page" id="pos">
+                <div class="pos-layout">
+                    <div>
+                        <input type="search" id="posSearch" data-i18n-placeholder="search"
+                            placeholder="Search coffee...">
+                        <div id="categories" class="categories"></div>
+                        <div id="productGrid" class="product-grid"></div>
+                    </div>
+
+                    <div class="box cart" id="cartPanel">
+                        <h3 data-i18n="currentOrder">Current Order</h3>
+                        <div id="cartItems" class="cart-items"></div>
+
+                        <label for="orderType" data-i18n="orderType">Order Type</label>
+                        <select id="orderType">
+                            <option value="Dine in" data-i18n="dineIn">Dine in</option>
+                            <option value="Takeaway" data-i18n="takeaway">Takeaway</option>
+                        </select>
+
+                        <label for="discount" data-i18n="discountPct">Discount (%)</label>
+                        <input type="number" id="discount" value="0" min="0" max="100" inputmode="decimal">
+
+                        <label for="payment" data-i18n="payment">Payment Method</label>
+                        <select id="payment">
+                            <option value="Cash" data-i18n="cash">Cash</option>
+                            <option value="ABA KHQR">ABA KHQR</option>
+                            <option value="Card" data-i18n="card">Card</option>
+                        </select>
+
+                        <div id="cashBox">
+                            <label for="received" data-i18n="received">Cash received ($)</label>
+                            <input type="number" id="received" min="0" step="0.01" inputmode="decimal">
+                        </div>
+
+                        <div class="summary">
+                            <p><span data-i18n="subtotal">Subtotal</span><strong id="subtotal"></strong></p>
+                            <p class="grand"><span data-i18n="total">Total</span><strong id="total"></strong></p>
+                            <p id="changeRow"><span data-i18n="change">Change</span><strong id="change"></strong></p>
+                        </div>
+
+                        <button class="btn primary full" id="checkoutBtn" data-i18n="checkout">Checkout</button>
+                        <button class="btn full" id="clearBtn" data-i18n="clearCart">Clear Cart</button>
+                    </div>
+                </div>
+                <button class="btn primary cart-bar hidden" id="cartBar"></button>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="page hidden" id="products">
+                <div class="toolbar">
+                    <input type="search" id="managementSearch" data-i18n-placeholder="searchProduct"
+                        placeholder="Search product...">
+                    <button class="btn primary" id="addProductBtn" data-i18n="addProduct">Add Product</button>
+                </div>
+                <div id="productManagement"></div>
+            </section>
+
+            <section class="page hidden" id="orders">
+                <div id="orderHistory"></div>
+            </section>
+            <section class="page hidden" id="inventory">
+                <div id="inventoryList"></div>
+            </section>
+
+            <section class="page hidden" id="queue">
+                <div class="stats three">
+                    <div class="box">
+                        <p data-i18n="Preparing">Preparing</p>
+                        <h2 id="preparingCount"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="Ready">Ready</p>
+                        <h2 id="readyCount"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="Completed">Completed</p>
+                        <h2 id="completedCount"></h2>
+                    </div>
+                </div>
+                <div id="queueList" class="queue-grid"></div>
+            </section>
+
+            <section class="page hidden" id="reports">
+                <div class="stats three">
+                    <div class="box">
+                        <p data-i18n="revenue">Total Revenue</p>
+                        <h2 id="reportSales"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="totalOrders">Total Orders</p>
+                        <h2 id="reportOrders"></h2>
+                    </div>
+                    <div class="box">
+                        <p data-i18n="average">Average Order</p>
+                        <h2 id="reportAverage"></h2>
+                    </div>
+                </div>
+                <div class="report-grid">
+                    <div class="box">
+                        <h3 data-i18n="bestSellers">Best Sellers</h3>
+                        <div id="bestSellers"></div>
+                    </div>
+                    <div class="box">
+                        <h3 data-i18n="byPayment">Sales by Payment</h3>
+                        <div id="byPayment"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- DRINK OPTIONS -->
+    <div class="modal hidden" id="optionModal">
+        <form class="dialog" id="optionForm">
+            <h3 id="optionTitle"></h3>
+            <label for="optSize" data-i18n="size">Size</label>
+            <select id="optSize"></select>
+            <label for="optSugar" data-i18n="sugar">Sugar</label>
+            <select id="optSugar">
+                <option>100%</option>
+                <option>75%</option>
+                <option>50%</option>
+                <option>25%</option>
+                <option>0%</option>
+            </select>
+            <label for="optIce" data-i18n="ice">Ice</label>
+            <select id="optIce">
+                <option value="normalIce" data-i18n="normalIce">Normal ice</option>
+                <option value="lessIce" data-i18n="lessIce">Less ice</option>
+                <option value="noIce" data-i18n="noIce">No ice</option>
+            </select>
+            <div class="actions">
+                <button type="button" class="btn" data-close data-i18n="cancel">Cancel</button>
+                <button type="submit" class="btn primary" data-i18n="addToOrder">Add to order</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PRODUCT FORM -->
+    <div class="modal hidden" id="productModal">
+        <form class="dialog" id="productForm">
+            <h3 id="productFormTitle"></h3>
+            <label for="fName" data-i18n="name">Name</label>
+            <input id="fName" required>
+            <label for="fCategory" data-i18n="category">Category</label>
+            <input id="fCategory" required>
+            <label for="fPrice" data-i18n="price">Price ($)</label>
+            <input type="number" id="fPrice" min="0" step="0.01" required>
+            <label for="fStock" data-i18n="stock">Stock</label>
+            <input type="number" id="fStock" min="0" step="1" required>
+            <label for="fImage" data-i18n="image">Image URL</label>
+            <input id="fImage">
+            <label for="fDescription" data-i18n="description">Description</label>
+            <input id="fDescription">
+            <div class="actions">
+                <button type="button" class="btn" data-close data-i18n="cancel">Cancel</button>
+                <button type="submit" class="btn primary" data-i18n="save">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- RECEIPT -->
+    <div class="modal hidden" id="receiptModal">
+        <div class="dialog receipt">
+            <div class="center">
+                <h2>MORFORK COFFEE</h2>
+                <p>Phnom Penh, Cambodia</p>
+            </div>
+            <div class="queue-number">
+                <p data-i18n="yourNumber">YOUR ORDER NUMBER</p>
+                <h1 id="receiptQueue"></h1>
+            </div>
+            <div id="receiptInfo"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="item">Item</th>
+                        <th data-i18n="qty">Qty</th>
+                        <th data-i18n="amount">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="receiptItems"></tbody>
+            </table>
+            <div id="receiptTotals"></div>
+            <p class="center" data-i18n="thanks">Thank you! Have a nice day.</p>
+            <div class="actions">
+                <button type="button" class="btn" data-close data-i18n="close">Close</button>
+                <button type="button" class="btn primary" id="printBtn" data-i18n="print">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
